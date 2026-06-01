@@ -1,6 +1,1 @@
-{
-  "firestore": {
-    "rules": "schema/firestore.rules",
-    "indexes": "firestore.indexes.json"
-  }
-}
+{"firestore":{"rules":"schema/firestore.rules","indexes":"firestore.indexes.json"},"flutter":{"platforms":{"android":{"default":{"projectId":"orbit-6cac4","appId":"1:670976537304:android:d6c91bcd5e0a463dc55dad","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"orbit-6cac4","appId":"1:670976537304:ios:f1c594b21730213dc55dad","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"orbit-6cac4","configurations":{"android":"1:670976537304:android:d6c91bcd5e0a463dc55dad","ios":"1:670976537304:ios:f1c594b21730213dc55dad"}}}}}}

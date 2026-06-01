@@ -1,0 +1,17 @@
+Color Palette extracted from image
+
+Primary:
+#7030F0 - deep purple
+#00C0F0 - cyan blue
+
+Secondary:
+#6040F0 - violet
+#00B0F0 - sky blue
+
+Accent:
+#7030E0 - purple variant
+#6030E0 - deep violet
+#5040F0 - indigo blue
+
+Background:
+#F0F0F0 - very light gray / near white
