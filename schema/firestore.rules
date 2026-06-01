@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -----------------------------------------------------------------------
+    // users/{userId}
+    // -----------------------------------------------------------------------
+    // - Any authenticated user may read any profile (profile viewing, search)
+    // - Only the owner may create, update, or delete their own profile document
+    // -----------------------------------------------------------------------
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // -----------------------------------------------------------------------
+    // posts/{postId}
+    // -----------------------------------------------------------------------
+    // - Any authenticated user may read any post (home feed, profile view)
+    // - Only the author may create a post (authorId must equal caller's uid)
+    // - Only the author may update or delete their own post
+    // -----------------------------------------------------------------------
+    match /posts/{postId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.authorId;
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.authorId;
+    }
+
+  }
+}
