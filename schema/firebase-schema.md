@@ -2,7 +2,7 @@
 
 > Single source of truth for all Firestore collection names, field names, and data types.
 > Owner: Firebase Engineer
-> Classification: Safe (additive — initial schema definition)
+> Classification: Safe (additive — AIC-24 adds `provider` field; `displayName` corrected to optional)
 
 ---
 
@@ -15,19 +15,21 @@
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `uid` | String | required | Firebase Auth UID; identical to the document ID |
-| `displayName` | String | required | User's display name shown across the app |
 | `email` | String | required | User's email address from Firebase Auth |
+| `displayName` | String | optional | User's display name; null if not provided (Google Sign-In may omit it) |
 | `photoUrl` | String | optional | URL to the user's profile photo; null if not set |
+| `provider` | String | required | Auth provider used at sign-up: `"email"` or `"google"` |
 | `bio` | String | optional | Short user bio; null if not set |
 | `followerCount` | Number | required | Count of users following this account (default: 0) |
 | `followingCount` | Number | required | Count of accounts this user follows (default: 0) |
 | `postCount` | Number | required | Count of posts authored by this user (default: 0) |
-| `createdAt` | Timestamp | required | Server timestamp when the user document was first created |
+| `createdAt` | Timestamp | required | Server timestamp when the user document was first created; preserved across merge writes |
 
 ### Access Patterns
 
 - Owner reads and writes their own document: `auth.uid == userId`
 - Any authenticated user reads any user profile (for profile viewing)
+- On email sign-up or Google sign-in: owner writes their user doc using `SetOptions(merge: true)` so `createdAt` is preserved on subsequent sign-ins
 
 ---
 
